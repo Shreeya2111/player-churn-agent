@@ -208,6 +208,8 @@ I tested this (with `-p 8002:8000`). The image built, and:
 ## Reproducibility
 Seeds are 42 and versions are pinned. `./run_all.sh` rebuilds the tables, model, scores, gold answers and notebooks from the raw file. The saved agent runs are not remade by it: the language model does not give the same words twice, so the runs are kept as recorded and only graded again.
 
+Tests also run on GitHub Actions on every push. The first run passed: 92 tests, with 4 skipped because the raw data and API key are not on GitHub (the fake model replays the saved agent runs instead).
+
 ## Layout
 `sql/` cleaning, labels and features · `src/` code · `notebooks/` 1 audit, 2 model, 3 fairness, 4 agent evaluation, 5 monitoring · `eval/` questions, gold answers, saved runs · `tests/` · `models/` · `reports/`
 
