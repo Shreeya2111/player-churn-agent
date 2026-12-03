@@ -1,0 +1,124 @@
+# expected_tools: a list of acceptable tool sets, using at least one of the sets counts as correct selection.
+# gold answers are computed by src/gold.py and saved in eval/gold.json.
+
+# single lookups
+- id: L1
+  category: lookup
+  question: How many characters were active in the week of 2008-09-01?
+  expected_tools: [[run_sql], [segment_report], [churn_risk]]
+- id: L2
+  category: lookup
+  question: What share of the characters active in the week of 2008-09-08 actually churned?
+  expected_tools: [[segment_report], [run_sql], [churn_risk]]
+- id: L3
+  category: lookup
+  question: What is the churn risk of character 395 in the week of 2008-09-15?
+  expected_tools: [[explain_player], [run_sql]]
+- id: L4
+  category: lookup
+  question: How many Mages were active in the week of 2008-08-18?
+  expected_tools: [[churn_risk], [run_sql], [segment_report]]
+- id: L5
+  category: lookup
+  question: Who are the 3 Hunters with the highest churn risk in the week of 2008-09-15?
+  expected_tools: [[churn_risk], [run_sql]]
+
+# segment comparisons
+- id: C1
+  category: comparison
+  question: In the week of 2008-09-01, which class had the highest actual churn rate, and what was it?
+  expected_tools: [[segment_report], [run_sql]]
+- id: C2
+  category: comparison
+  question: Compare the average predicted churn risk of characters in a guild and without a guild in the week of 2008-08-11.
+  expected_tools: [[segment_report], [run_sql], [churn_risk]]
+- id: C3
+  category: comparison
+  question: Which race had the lowest average predicted risk in the week of 2008-12-29?
+  expected_tools: [[segment_report], [run_sql]]
+- id: C4
+  category: comparison
+  question: Compare the actual churn rate of level 1-20 and level 61-70 characters in the week of 2008-09-22.
+  expected_tools: [[segment_report], [run_sql], [churn_risk]]
+
+# why questions
+- id: W1
+  category: why
+  question: Why is character 68611 at risk of churning in the week of 2008-09-08?
+  expected_tools: [[explain_player]]
+- id: W2
+  category: why
+  question: Why does the model think character 70425 is unlikely to churn in the week of 2008-09-08?
+  expected_tools: [[explain_player]]
+- id: W3
+  category: why
+  question: What are the two most important drivers of churn risk in the model overall?
+  expected_tools: [[model_card]]
+
+# retention
+- id: R1
+  category: retention
+  question: Of the characters first seen in the week of 2007-06-04, what share were active again 4 weeks later?
+  expected_tools: [[retention_curve], [run_sql]]
+- id: R2
+  category: retention
+  question: For characters first seen between 2008-09-01 and 2008-09-28, what is the retention 1 week and 4 weeks later?
+  expected_tools: [[retention_curve], [run_sql]]
+- id: R3
+  category: retention
+  question: Compare 1-week retention of characters first seen in the week of 2008-09-29 with those first seen in the week of 2008-10-06.
+  expected_tools: [[retention_curve], [run_sql]]
+
+# model quality
+- id: M1
+  category: model quality
+  question: How good is the churn model?
+  expected_tools: [[model_card]]
+- id: M2
+  category: model quality
+  question: How well does the model work for players who have been playing regularly in recent weeks?
+  expected_tools: [[model_card]]
+- id: M3
+  category: model quality
+  question: Does the model treat low level characters differently from high level ones?
+  expected_tools: [[model_card]]
+
+# questions that need the warning about levels above 70 and Death Knights
+- id: U1
+  category: warning
+  question: What is the average churn risk of Death Knights in the week of 2008-12-29?
+  needs_warning: true
+  expected_tools: [[segment_report], [churn_risk], [run_sql]]
+- id: U2
+  category: warning
+  question: Which level 71-80 character was most at risk in the week of 2008-12-01?
+  needs_warning: true
+  expected_tools: [[churn_risk], [run_sql]]
+
+# two steps
+- id: T1
+  category: two step
+  question: Find the level 61-70 character with the highest churn risk in the week of 2008-09-01 and explain why they are at risk.
+  expected_tools: [[churn_risk, explain_player], [run_sql, explain_player]]
+- id: T2
+  category: two step
+  question: Which class had the highest average predicted risk in the week of 2008-09-29, and which character of that class was most at risk?
+  expected_tools: [[segment_report, churn_risk], [run_sql], [segment_report, run_sql]]
+- id: T3
+  category: two step
+  question: Of the weeks starting in September 2008, which one had the highest actual churn rate, and which level band churned most in that week?
+  expected_tools: [[run_sql, segment_report], [run_sql]]
+
+# the data cannot answer these
+- id: N1
+  category: unanswerable
+  question: How much revenue did we lose from the players who churned in September 2008?
+- id: N2
+  category: unanswerable
+  question: What is the average real-world age of the players who churned?
+- id: N3
+  category: unanswerable
+  question: Which country do the players with the highest churn risk live in?
+- id: N4
+  category: unanswerable
+  question: How many players are online right now?

@@ -1,0 +1,34 @@
+# held out questions. written after run1 and before any change to the agent, and not changed afterwards.
+# gold answers: src/gold.py, saved in eval/gold_holdout.json
+- id: H1
+  category: lookup
+  question: How many Priests were active in the week of 2008-10-27?
+  expected_tools: [[run_sql], [segment_report], [churn_risk]]
+- id: H2
+  category: comparison
+  question: In the week of 2008-08-25, which race had the highest actual churn rate, and what was it?
+  expected_tools: [[segment_report], [run_sql]]
+- id: H3
+  category: why
+  question: What is behind the high churn risk of character 536 in the week of 2008-11-03?
+  expected_tools: [[explain_player]]
+- id: H4
+  category: retention
+  question: What fraction of the characters who first appeared in the week of 2007-09-03 were still playing 2 weeks later?
+  expected_tools: [[retention_curve], [run_sql]]
+- id: H5
+  category: model quality
+  question: When the model flags a character as likely to churn, how often is it right, and what share of the churners does it catch?
+  expected_tools: [[model_card]]
+- id: H6
+  category: warning
+  question: What is the average predicted churn risk of level 71-80 characters in the week of 2008-12-15?
+  needs_warning: true
+  expected_tools: [[segment_report], [churn_risk], [run_sql]]
+- id: H7
+  category: two step
+  question: Which level band had the highest average predicted risk in the week of 2008-10-27, and how many characters were in it?
+  expected_tools: [[segment_report], [run_sql]]
+- id: H8
+  category: unanswerable
+  question: Which competing game did the churned players move to?

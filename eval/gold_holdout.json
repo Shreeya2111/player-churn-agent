@@ -1,0 +1,98 @@
+{
+ "H1": {
+  "numbers": [
+   {
+    "name": "priests",
+    "value": 418,
+    "kind": "count"
+   }
+  ]
+ },
+ "H2": {
+  "words": [
+   [
+    "Orc"
+   ]
+  ],
+  "numbers": [
+   {
+    "name": "rate",
+    "value": 0.4012,
+    "kind": "rate"
+   }
+  ]
+ },
+ "H3": {
+  "numbers": [
+   {
+    "name": "risk",
+    "value": 0.6772,
+    "kind": "rate"
+   }
+  ],
+  "words": [
+   [
+    "previous 4",
+    "previous four",
+    "last 4 weeks",
+    "last four weeks",
+    "past 4",
+    "past four",
+    "prior 4",
+    "prior four",
+    "preceding 4",
+    "preceding four",
+    "weeks active"
+   ]
+  ],
+  "top_feature": "weeks_active_prev4"
+ },
+ "H4": {
+  "numbers": [
+   {
+    "name": "2 weeks",
+    "value": 0.2054,
+    "kind": "rate"
+   }
+  ]
+ },
+ "H5": {
+  "numbers": [
+   {
+    "name": "precision",
+    "value": 0.6501,
+    "kind": "rate"
+   },
+   {
+    "name": "recall",
+    "value": 0.8425,
+    "kind": "rate"
+   }
+  ]
+ },
+ "H6": {
+  "numbers": [
+   {
+    "name": "mean risk",
+    "value": 0.0236,
+    "kind": "rate"
+   }
+  ]
+ },
+ "H7": {
+  "words": [
+   [
+    "1-20",
+    "1\u201320",
+    "1 to 20"
+   ]
+  ],
+  "numbers": [
+   {
+    "name": "characters",
+    "value": 1225,
+    "kind": "count"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+# keep the key and the data out of the build
+.env
+.venv/
+data/
+logs/
+**/__pycache__/

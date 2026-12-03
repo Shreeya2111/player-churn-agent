@@ -1,0 +1,13 @@
+# raw data has no stated licence, download it yourself (see README)
+data/raw/
+# rebuilt by src/make_data.py
+data/processed/
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+*.pyc
+pytest-of-*/
+# written by the API and the agent at run time
+logs/

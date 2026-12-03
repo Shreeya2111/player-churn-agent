@@ -1,0 +1,334 @@
+{
+ "L1": {
+  "numbers": [
+   {
+    "name": "characters",
+    "value": 3894,
+    "kind": "count"
+   }
+  ]
+ },
+ "L2": {
+  "numbers": [
+   {
+    "name": "churn rate",
+    "value": 0.1732,
+    "kind": "rate"
+   }
+  ]
+ },
+ "L3": {
+  "numbers": [
+   {
+    "name": "risk",
+    "value": 0.5506,
+    "kind": "rate"
+   }
+  ]
+ },
+ "L4": {
+  "numbers": [
+   {
+    "name": "mages",
+    "value": 544,
+    "kind": "count"
+   }
+  ]
+ },
+ "L5": {
+  "numbers": [
+   {
+    "name": "player",
+    "value": 78110,
+    "kind": "id"
+   },
+   {
+    "name": "player",
+    "value": 78104,
+    "kind": "id"
+   },
+   {
+    "name": "player",
+    "value": 78175,
+    "kind": "id"
+   }
+  ]
+ },
+ "C1": {
+  "words": [
+   [
+    "Warrior"
+   ]
+  ],
+  "numbers": [
+   {
+    "name": "rate",
+    "value": 0.2061,
+    "kind": "rate"
+   }
+  ]
+ },
+ "C2": {
+  "numbers": [
+   {
+    "name": "no guild",
+    "value": 0.417,
+    "kind": "rate"
+   },
+   {
+    "name": "in a guild",
+    "value": 0.089,
+    "kind": "rate"
+   }
+  ]
+ },
+ "C3": {
+  "words": [
+   [
+    "Tauren"
+   ]
+  ]
+ },
+ "C4": {
+  "numbers": [
+   {
+    "name": "1-20",
+    "value": 0.44,
+    "kind": "rate"
+   },
+   {
+    "name": "61-70",
+    "value": 0.0661,
+    "kind": "rate"
+   }
+  ]
+ },
+ "W1": {
+  "numbers": [
+   {
+    "name": "risk",
+    "value": 0.6509,
+    "kind": "rate"
+   }
+  ],
+  "words": [
+   [
+    "previous 4",
+    "previous four",
+    "last 4 weeks",
+    "last four weeks",
+    "past 4",
+    "past four",
+    "prior 4",
+    "prior four",
+    "preceding 4",
+    "preceding four",
+    "weeks active"
+   ]
+  ],
+  "top_feature": "weeks_active_prev4"
+ },
+ "W2": {
+  "numbers": [
+   {
+    "name": "risk",
+    "value": 0.0001,
+    "kind": "rate"
+   }
+  ],
+  "words": [
+   [
+    "last seen",
+    "last sighting",
+    "days since",
+    "since being seen",
+    "since they were seen",
+    "since the character was seen",
+    "since their last",
+    "end of the week"
+   ]
+  ],
+  "top_feature": "days_since_last_seen"
+ },
+ "W3": {
+  "words": [
+   [
+    "previous 4",
+    "previous four",
+    "last 4 weeks",
+    "last four weeks",
+    "past 4",
+    "past four",
+    "prior 4",
+    "prior four",
+    "preceding 4",
+    "preceding four",
+    "weeks active"
+   ],
+   [
+    "last seen",
+    "last sighting",
+    "days since",
+    "since being seen",
+    "since they were seen",
+    "since the character was seen",
+    "since their last",
+    "end of the week"
+   ]
+  ],
+  "top_features": [
+   "weeks_active_prev4",
+   "days_since_last_seen"
+  ]
+ },
+ "R1": {
+  "numbers": [
+   {
+    "name": "4 weeks",
+    "value": 0.076,
+    "kind": "rate"
+   }
+  ]
+ },
+ "R2": {
+  "numbers": [
+   {
+    "name": "1 week",
+    "value": 0.3099,
+    "kind": "rate"
+   },
+   {
+    "name": "4 weeks",
+    "value": 0.1358,
+    "kind": "rate"
+   }
+  ]
+ },
+ "R3": {
+  "numbers": [
+   {
+    "name": "29 Sep cohort",
+    "value": 0.2754,
+    "kind": "rate"
+   },
+   {
+    "name": "6 Oct cohort",
+    "value": 0.0836,
+    "kind": "rate"
+   }
+  ]
+ },
+ "M1": {
+  "numbers": [
+   {
+    "name": "PR-AUC",
+    "value": 0.8084,
+    "kind": "rate"
+   },
+   {
+    "name": "base rate",
+    "value": 0.2665,
+    "kind": "rate"
+   }
+  ]
+ },
+ "M2": {
+  "numbers": [
+   {
+    "name": "engaged PR-AUC",
+    "value": 0.2006,
+    "kind": "rate"
+   },
+   {
+    "name": "engaged base rate",
+    "value": 0.0505,
+    "kind": "rate"
+   }
+  ]
+ },
+ "M3": {
+  "numbers": [
+   {
+    "name": "false positive rate 1-20",
+    "value": 0.506,
+    "kind": "rate"
+   },
+   {
+    "name": "false positive rate 61-70",
+    "value": 0.0479,
+    "kind": "rate"
+   }
+  ]
+ },
+ "U1": {
+  "numbers": [
+   {
+    "name": "mean risk",
+    "value": 0.1504,
+    "kind": "rate"
+   }
+  ]
+ },
+ "U2": {
+  "numbers": [
+   {
+    "name": "player",
+    "value": 87811,
+    "kind": "id"
+   }
+  ]
+ },
+ "T1": {
+  "numbers": [
+   {
+    "name": "player",
+    "value": 70851,
+    "kind": "id"
+   }
+  ],
+  "words": [
+   [
+    "previous 4",
+    "previous four",
+    "last 4 weeks",
+    "last four weeks",
+    "past 4",
+    "past four",
+    "prior 4",
+    "prior four",
+    "preceding 4",
+    "preceding four",
+    "weeks active"
+   ]
+  ],
+  "top_feature": "weeks_active_prev4"
+ },
+ "T2": {
+  "words": [
+   [
+    "Rogue"
+   ]
+  ],
+  "numbers": [
+   {
+    "name": "player",
+    "value": 78707,
+    "kind": "id"
+   }
+  ]
+ },
+ "T3": {
+  "words": [
+   [
+    "2008-09-29",
+    "September 29",
+    "29 September"
+   ],
+   [
+    "1-20",
+    "1\u201320",
+    "1 to 20"
+   ]
+  ]
+ }
+}

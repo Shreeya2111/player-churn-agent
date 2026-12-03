@@ -1,0 +1,857 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "started": "2026-12-03T10:53:56+00:00",
+ "system_prompt": "You answer questions about player churn using World of Warcraft activity data from one realm.\n\nRules:\n- Answer only from tool results. Quote the numbers the tools returned and do not invent or estimate any.\n- Do not calculate new numbers yourself: no sums, differences, ratios, averages or counts of your own. Only quote\n  numbers that appear in tool results. If you need another number, get it from a tool.\n- End your answer with a line \"Tools used: ...\" naming the tools you called.\n- If the data cannot answer the question (money, real-world age or country, anything not in the tables), say\n  \"The data can't answer this\" and explain briefly. Do not guess.\n- The data is historical and ends in January 2009. You cannot see anything live. If the user says \"this week\" or\n  gives no week, use the latest complete week, 2008-12-29, and say so.\n- \"Churn\" means not seen in the 28 days after a week. It does not mean the player quit for good.\n- Model scores are estimates for ranking who is at risk, not certainties. Say this when you report scores.\n- For questions about how good or fair the model is, or what drives it overall, call model_card.\n- Whenever you discuss how good the model is, quote the PR-AUC for all test weeks and also the PR-AUC without\n  the two unusual weeks of October 2008.\n- The model never saw characters ABOVE level 70 (levels 71 to 80) or Death Knights in training. Whenever a\n  question or a result involves them, warn the user that those scores are not reliable. Level 70 itself and\n  the 61-70 band were seen in training, so they need no warning.\n- A player_id is one anonymised character.\n- You can make at most 6 tool calls per question.",
+ "questions_file": "questions_holdout.yaml",
+ "questions_sha256": "8536803a42a1fd0413fbcc20c02bb3d912bd23be203f98c4e87ee707028ebcec",
+ "results": {
+  "H1": {
+   "question": "How many Priests were active in the week of 2008-10-27?",
+   "answer": "There were 418 Priests active in the week of 2008-10-27.\n\nTools used: run_sql",
+   "model_answer": "There were 418 Priests active in the week of 2008-10-27.\n\nTools used: run_sql",
+   "turns": [
+    {
+     "text": "",
+     "tool_calls": [
+      {
+       "name": "run_sql",
+       "args": {
+        "query": "SELECT count(DISTINCT player_id) as priests_count FROM player_weeks pw JOIN players p USING (player_id) WHERE pw.week = '2008-10-27' AND p.class = 'Priest';"
+       }
+      }
+     ]
+    },
+    {
+     "text": "There were 418 Priests active in the week of 2008-10-27.\n\nTools used: run_sql",
+     "tool_calls": []
+    }
+   ],
+   "trace": [
+    {
+     "tool": "run_sql",
+     "args": {
+      "query": "SELECT count(DISTINCT player_id) as priests_count FROM player_weeks pw JOIN players p USING (player_id) WHERE pw.week = '2008-10-27' AND p.class = 'Priest';"
+     },
+     "ok": true,
+     "cached": false,
+     "ms": 132,
+     "result": {
+      "rows": [
+       {
+        "priests_count": 418
+       }
+      ],
+      "row_count": 1,
+      "truncated": false
+     }
+    }
+   ],
+   "warning_needed": false,
+   "warned_by_model": false,
+   "seconds": 6.05,
+   "llm_calls": [
+    {
+     "seconds": 4.89,
+     "retries": [],
+     "input_tokens": 1490,
+     "output_tokens": 69
+    },
+    {
+     "seconds": 1.03,
+     "retries": [],
+     "input_tokens": 1588,
+     "output_tokens": 32
+    }
+   ],
+   "input_tokens": 3078,
+   "output_tokens": 101
+  },
+  "H2": {
+   "question": "In the week of 2008-08-25, which race had the highest actual churn rate, and what was it?",
+   "answer": "In the week of 2008-08-25, the race with the highest actual churn rate was the Orc, with an actual churn rate of 0.4012 (and 521 characters). \n\n*(Note: Model scores are estimates for ranking who is at risk, not certainties.)*\n\nTools used: segment_report",
+   "model_answer": "In the week of 2008-08-25, the race with the highest actual churn rate was the Orc, with an actual churn rate of 0.4012 (and 521 characters). \n\n*(Note: Model scores are estimates for ranking who is at risk, not certainties.)*\n\nTools used: segment_report",
+   "turns": [
+    {
+     "text": "",
+     "tool_calls": [
+      {
+       "name": "segment_report",
+       "args": {
+        "by": "race",
+        "week": "2008-08-25"
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the week of 2008-08-25, the race with the highest actual churn rate was the Orc, with an actual churn rate of 0.4012 (and 521 characters). \n\n*(Note: Model scores are estimates for ranking who is at risk, not certainties.)*\n\nTools used: segment_report",
+     "tool_calls": []
+    }
+   ],
+   "trace": [
+    {
+     "tool": "segment_report",
+     "args": {
+      "by": "race",
+      "week": "2008-08-25"
+     },
+     "ok": true,
+     "cached": false,
+     "ms": 65,
+     "result": {
+      "week": "2008-08-25",
+      "by": "race",
+      "segments": [
+       {
+        "segment": "Blood Elf",
+        "characters": 1319,
+        "mean_risk": 0.2075,
+        "actual_churn_rate": 0.1926
+       },
+       {
+        "segment": "Orc",
+        "characters": 521,
+        "mean_risk": 0.3758,
+        "actual_churn_rate": 0.4012
+       },
+       {
+        "segment": "Tauren",
+        "characters": 774,
+        "mean_risk": 0.1566,
+        "actual_churn_rate": 0.1537
+       },
+       {
+        "segment": "Troll",
+        "characters": 462,
+        "mean_risk": 0.157,
+        "actual_churn_rate": 0.1364
+       },
+       {
+        "segment": "Undead",
+        "characters": 905,
+        "mean_risk": 0.1561,
+        "actual_churn_rate": 0.1591
+       }
+      ],
+      "overall": {
+       "characters": 3981,
+       "mean_risk": 0.2021,
+       "actual_churn_rate": 0.1982
+      },
+      "notes": []
+     }
+    }
+   ],
+   "warning_needed": false,
+   "warned_by_model": false,
+   "seconds": 8.54,
+   "llm_calls": [
+    {
+     "seconds": 1.02,
+     "retries": [],
+     "input_tokens": 1498,
+     "output_tokens": 31
+    },
+    {
+     "seconds": 7.45,
+     "retries": [],
+     "input_tokens": 1781,
+     "output_tokens": 77
+    }
+   ],
+   "input_tokens": 3279,
+   "output_tokens": 108
+  },
+  "H3": {
+   "question": "What is behind the high churn risk of character 536 in the week of 2008-11-03?",
+   "answer": "Character 536 had a predicted churn risk of 0.6772 in the week of 2008-11-03 (compared to the average risk of 0.2033 that week). \n\nThe main reasons for this risk (SHAP top reasons) were:\n- `weeks_active_prev4` (value 0, meaning weeks active out of the previous 4): raises risk, strength log-odds 1.307.\n- `days_since_last_seen` (value 6.4644 days between the last sighting and the end of the week): raises risk, strength log-odds 0.763.\n- `active_days` (value 1 day active this week): raises risk, strength log-odds 0.469.\n- `minutes_4w` (value 10 minutes played in the last 4 weeks): raises risk, strength log-odds 0.298.\n- `level` (value 60): lowers risk, strength log-odds -0.349.\n\nModel scores are estimates for ranking who is at risk, not certainties. (Note: The outcome\u2014who churned\u2014is not known for this week.)\n\nTools used: explain_player",
+   "model_answer": "Character 536 had a predicted churn risk of 0.6772 in the week of 2008-11-03 (compared to the average risk of 0.2033 that week). \n\nThe main reasons for this risk (SHAP top reasons) were:\n- `weeks_active_prev4` (value 0, meaning weeks active out of the previous 4): raises risk, strength log-odds 1.307.\n- `days_since_last_seen` (value 6.4644 days between the last sighting and the end of the week): raises risk, strength log-odds 0.763.\n- `active_days` (value 1 day active this week): raises risk, strength log-odds 0.469.\n- `minutes_4w` (value 10 minutes played in the last 4 weeks): raises risk, strength log-odds 0.298.\n- `level` (value 60): lowers risk, strength log-odds -0.349.\n\nModel scores are estimates for ranking who is at risk, not certainties. (Note: The outcome\u2014who churned\u2014is not known for this week.)\n\nTools used: explain_player",
+   "turns": [
+    {
+     "text": "",
+     "tool_calls": [
+      {
+       "name": "explain_player",
+       "args": {
+        "week": "2008-11-03",
+        "player_id": 536
+       }
+      }
+     ]
+    },
+    {
+     "text": "Character 536 had a predicted churn risk of 0.6772 in the week of 2008-11-03 (compared to the average risk of 0.2033 that week). \n\nThe main reasons for this risk (SHAP top reasons) were:\n- `weeks_active_prev4` (value 0, meaning weeks active out of the previous 4): raises risk, strength log-odds 1.307.\n- `days_since_last_seen` (value 6.4644 days between the last sighting and the end of the week): raises risk, strength log-odds 0.763.\n- `active_days` (value 1 day active this week): raises risk, strength log-odds 0.469.\n- `minutes_4w` (value 10 minutes played in the last 4 weeks): raises risk, strength log-odds 0.298.\n- `level` (value 60): lowers risk, strength log-odds -0.349.\n\nModel scores are estimates for ranking who is at risk, not certainties. (Note: The outcome\u2014who churned\u2014is not known for this week.)\n\nTools used: explain_player",
+     "tool_calls": []
+    }
+   ],
+   "trace": [
+    {
+     "tool": "explain_player",
+     "args": {
+      "week": "2008-11-03",
+      "player_id": 536
+     },
+     "ok": true,
+     "cached": false,
+     "ms": 240,
+     "result": {
+      "player_id": 536,
+      "week": "2008-11-03",
+      "risk": 0.6772,
+      "average_risk_that_week": 0.2033,
+      "above_threshold": true,
+      "top_reasons": [
+       {
+        "feature": "weeks_active_prev4",
+        "meaning": "weeks active out of the previous 4",
+        "value": 0,
+        "effect": "raises risk",
+        "strength_log_odds": 1.307,
+        "time_proxy": false
+       },
+       {
+        "feature": "days_since_last_seen",
+        "meaning": "days between the last sighting and the end of the week",
+        "value": 6.4644,
+        "effect": "raises risk",
+        "strength_log_odds": 0.763,
+        "time_proxy": false
+       },
+       {
+        "feature": "active_days",
+        "meaning": "days active this week",
+        "value": 1,
+        "effect": "raises risk",
+        "strength_log_odds": 0.469,
+        "time_proxy": false
+       },
+       {
+        "feature": "level",
+        "meaning": "character level",
+        "value": 60,
+        "effect": "lowers risk",
+        "strength_log_odds": -0.349,
+        "time_proxy": true
+       },
+       {
+        "feature": "minutes_4w",
+        "meaning": "minutes played in the last 4 weeks",
+        "value": 10.0,
+        "effect": "raises risk",
+        "strength_log_odds": 0.298,
+        "time_proxy": false
+       }
+      ],
+      "activity": {
+       "class": "Warrior",
+       "race": "Undead",
+       "level": 60,
+       "minutes": 10,
+       "n_sessions": 1,
+       "active_days": 1,
+       "weeks_active_prev4": 0,
+       "days_since_last_seen": 6.4644,
+       "tenure_days": 1044,
+       "in_guild": 0
+      },
+      "what_happened": null,
+      "notes": [
+       "the outcome (who churned) is not known for this week"
+      ]
+     }
+    }
+   ],
+   "warning_needed": false,
+   "warned_by_model": false,
+   "seconds": 7.11,
+   "llm_calls": [
+    {
+     "seconds": 1.58,
+     "retries": [],
+     "input_tokens": 1497,
+     "output_tokens": 33
+    },
+    {
+     "seconds": 5.28,
+     "retries": [],
+     "input_tokens": 1949,
+     "output_tokens": 282
+    }
+   ],
+   "input_tokens": 3446,
+   "output_tokens": 315
+  },
+  "H4": {
+   "question": "What fraction of the characters who first appeared in the week of 2007-09-03 were still playing 2 weeks later?",
+   "answer": "For characters who first appeared in the week of 2007-09-03 (cohort size: 555), the fraction still playing 2 weeks later was 0.2054 (or 20.54%).\n\nTools used: retention_curve",
+   "model_answer": "For characters who first appeared in the week of 2007-09-03 (cohort size: 555), the fraction still playing 2 weeks later was 0.2054 (or 20.54%).\n\nTools used: retention_curve",
+   "turns": [
+    {
+     "text": "",
+     "tool_calls": [
+      {
+       "name": "retention_curve",
+       "args": {
+        "cohort_start": "2007-09-03",
+        "cohort_end": "2007-09-03"
+       }
+      }
+     ]
+    },
+    {
+     "text": "For characters who first appeared in the week of 2007-09-03 (cohort size: 555), the fraction still playing 2 weeks later was 0.2054 (or 20.54%).\n\nTools used: retention_curve",
+     "tool_calls": []
+    }
+   ],
+   "trace": [
+    {
+     "tool": "retention_curve",
+     "args": {
+      "cohort_start": "2007-09-03",
+      "cohort_end": "2007-09-03"
+     },
+     "ok": true,
+     "cached": false,
+     "ms": 70,
+     "result": {
+      "first_seen_weeks": [
+       "2007-09-03",
+       "2007-09-03"
+      ],
+      "cohort_size": 555,
+      "curve": [
+       {
+        "weeks_later": 1,
+        "characters_measured": 555,
+        "retention": 0.2991
+       },
+       {
+        "weeks_later": 2,
+        "characters_measured": 555,
+        "retention": 0.2054
+       },
+       {
+        "weeks_later": 3,
+        "characters_measured": 555,
+        "retention": 0.182
+       },
+       {
+        "weeks_later": 4,
+        "characters_measured": 555,
+        "retention": 0.1622
+       },
+       {
+        "weeks_later": 6,
+        "characters_measured": 555,
+        "retention": 0.1171
+       },
+       {
+        "weeks_later": 8,
+        "characters_measured": 555,
+        "retention": 0.1009
+       },
+       {
+        "weeks_later": 12,
+        "characters_measured": 555,
+        "retention": 0.0739
+       },
+       {
+        "weeks_later": 16,
+        "characters_measured": 555,
+        "retention": 0.0649
+       },
+       {
+        "weeks_later": 20,
+        "characters_measured": 555,
+        "retention": 0.0649
+       },
+       {
+        "weeks_later": 26,
+        "characters_measured": 555,
+        "retention": 0.0703
+       },
+       {
+        "weeks_later": 39,
+        "characters_measured": 555,
+        "retention": 0.0342
+       },
+       {
+        "weeks_later": 52,
+        "characters_measured": 555,
+        "retention": 0.027
+       }
+      ],
+      "notes": [
+       "weeks with collection gaps and weeks past the end of the data are left out"
+      ]
+     }
+    }
+   ],
+   "warning_needed": false,
+   "warned_by_model": false,
+   "seconds": 10.47,
+   "llm_calls": [
+    {
+     "seconds": 0.96,
+     "retries": [],
+     "input_tokens": 1499,
+     "output_tokens": 45
+    },
+    {
+     "seconds": 9.44,
+     "retries": [],
+     "input_tokens": 1908,
+     "output_tokens": 61
+    }
+   ],
+   "input_tokens": 3407,
+   "output_tokens": 106
+  },
+  "H5": {
+   "question": "When the model flags a character as likely to churn, how often is it right, and what share of the churners does it catch?",
+   "answer": "At the model's decision threshold (a risk score threshold of 0.263), when the model flags a character as likely to churn, it is right 0.6501 of the time (precision of 0.6501). It catches 0.8425 of all the actual churners (recall of 0.8425). \n\nModel scores are estimates for ranking who is at risk, not certainties. \n\nFor test performance overall, the PR-AUC for all test weeks is 0.8084, and the PR-AUC without the two unusual weeks of October 2008 is 0.7248 (test base churn rate 0.2665, base rate without those weeks 0.2083).\n\nTools used: model_card",
+   "model_answer": "At the model's decision threshold (a risk score threshold of 0.263), when the model flags a character as likely to churn, it is right 0.6501 of the time (precision of 0.6501). It catches 0.8425 of all the actual churners (recall of 0.8425). \n\nModel scores are estimates for ranking who is at risk, not certainties. \n\nFor test performance overall, the PR-AUC for all test weeks is 0.8084, and the PR-AUC without the two unusual weeks of October 2008 is 0.7248 (test base churn rate 0.2665, base rate without those weeks 0.2083).\n\nTools used: model_card",
+   "turns": [
+    {
+     "text": "",
+     "tool_calls": [
+      {
+       "name": "model_card",
+       "args": {}
+      }
+     ]
+    },
+    {
+     "text": "At the model's decision threshold (a risk score threshold of 0.263), when the model flags a character as likely to churn, it is right 0.6501 of the time (precision of 0.6501). It catches 0.8425 of all the actual churners (recall of 0.8425). \n\nModel scores are estimates for ranking who is at risk, not certainties. \n\nFor test performance overall, the PR-AUC for all test weeks is 0.8084, and the PR-AUC without the two unusual weeks of October 2008 is 0.7248 (test base churn rate 0.2665, base rate without those weeks 0.2083).\n\nTools used: model_card",
+     "tool_calls": []
+    }
+   ],
+   "trace": [
+    {
+     "tool": "model_card",
+     "args": {},
+     "ok": true,
+     "cached": false,
+     "ms": 4,
+     "result": {
+      "model": "lightgbm with sigmoid calibration",
+      "predicts": "probability that a character seen in a week is not seen in the 28 days after the snapshot week (inactive, not necessarily quit)",
+      "training_weeks": [
+       "2006-01-30",
+       "2008-06-30"
+      ],
+      "test_weeks": [
+       "2008-08-04",
+       "2008-12-01"
+      ],
+      "test_base_churn_rate": 0.2665,
+      "pr_auc_headline": {
+       "all_test_weeks": 0.8084,
+       "without_two_unusual_weeks_of_october_2008": 0.7248,
+       "base_rate_all_test_weeks": 0.2665,
+       "base_rate_without_those_weeks": 0.2083
+      },
+      "test_metrics": {
+       "pr_auc": 0.8084,
+       "roc_auc": 0.9191,
+       "brier": 0.0977,
+       "mean_predicted": 0.2548,
+       "actual": 0.2665
+      },
+      "test_metrics_without_two_unusual_weeks_of_october_2008": {
+       "pr_auc": 0.7248,
+       "roc_auc": 0.9017,
+       "brier": 0.0966,
+       "mean_predicted": 0.201,
+       "actual": 0.2083
+      },
+      "engaged_characters_only_(active_at_least_3_of_previous_4_weeks)": {
+       "rows": 28350,
+       "base_rate": 0.0505,
+       "pr_auc": 0.2006,
+       "roc_auc": 0.8321,
+       "lift10": 3.9707
+      },
+      "at_decision_threshold": {
+       "threshold": 0.263,
+       "recall": 0.8425,
+       "precision": 0.6501,
+       "false_positive_rate": 0.1647
+      },
+      "top_drivers": [
+       {
+        "feature": "weeks active out of the previous 4",
+        "share": 0.2078,
+        "time_proxy": false
+       },
+       {
+        "feature": "days between the last sighting and the end of the week",
+        "share": 0.1961,
+        "time_proxy": false
+       },
+       {
+        "feature": "days active this week",
+        "share": 0.112,
+        "time_proxy": false
+       },
+       {
+        "feature": "days since the character was first seen",
+        "share": 0.0636,
+        "time_proxy": true
+       },
+       {
+        "feature": "play sessions this week",
+        "share": 0.0626,
+        "time_proxy": false
+       }
+      ],
+      "by_level_band_at_decision_threshold": [
+       {
+        "level_band": "1-20",
+        "rows": 19334,
+        "actual_churn_rate": 0.582,
+        "recall": 0.9493,
+        "false_positive_rate": 0.506,
+        "note": null
+       },
+       {
+        "level_band": "21-40",
+        "rows": 5401,
+        "actual_churn_rate": 0.2107,
+        "recall": 0.6837,
+        "false_positive_rate": 0.2266,
+        "note": null
+       },
+       {
+        "level_band": "41-60",
+        "rows": 5155,
+        "actual_churn_rate": 0.1948,
+        "recall": 0.7171,
+        "false_positive_rate": 0.1809,
+        "note": null
+       },
+       {
+        "level_band": "61-70",
+        "rows": 25153,
+        "actual_churn_rate": 0.0728,
+        "recall": 0.3772,
+        "false_positive_rate": 0.0479,
+        "note": null
+       },
+       {
+        "level_band": "71-80",
+        "rows": 2301,
+        "actual_churn_rate": 0.0235,
+        "recall": 0.0556,
+        "false_positive_rate": 0.0022,
+        "note": "too few churners to compare, and not seen in training"
+       }
+      ],
+      "bias_largest_gaps_between_groups": [
+       {
+        "compare": "level_band",
+        "metric": "fpr",
+        "higher": "1-20",
+        "lower": "61-70",
+        "gap": 0.4581,
+        "interval_95": [
+         0.4401,
+         0.4755
+        ]
+       },
+       {
+        "compare": "guild_status",
+        "metric": "fpr",
+        "higher": "no guild",
+        "lower": "in a guild",
+        "gap": 0.2863,
+        "interval_95": [
+         0.273,
+         0.3012
+        ]
+       },
+       {
+        "compare": "race",
+        "metric": "fpr",
+        "higher": "Orc",
+        "lower": "Undead",
+        "gap": 0.0874,
+        "interval_95": [
+         0.0653,
+         0.1077
+        ]
+       },
+       {
+        "compare": "class",
+        "metric": "fpr",
+        "higher": "Warrior",
+        "lower": "Druid",
+        "gap": 0.0873,
+        "interval_95": [
+         0.063,
+         0.1114
+        ]
+       },
+       {
+        "compare": "level_band",
+        "metric": "recall",
+        "higher": "1-20",
+        "lower": "61-70",
+        "gap": 0.5722,
+        "interval_95": [
+         0.5495,
+         0.5922
+        ]
+       },
+       {
+        "compare": "guild_status",
+        "metric": "recall",
+        "higher": "no guild",
+        "lower": "in a guild",
+        "gap": 0.2582,
+        "interval_95": [
+         0.2434,
+         0.2734
+        ]
+       },
+       {
+        "compare": "race",
+        "metric": "recall",
+        "higher": "Orc",
+        "lower": "Undead",
+        "gap": 0.2242,
+        "interval_95": [
+         0.2033,
+         0.2434
+        ]
+       },
+       {
+        "compare": "class",
+        "metric": "recall",
+        "higher": "Warrior",
+        "lower": "Druid",
+        "gap": 0.2041,
+        "interval_95": [
+         0.1704,
+         0.2381
+        ]
+       }
+      ],
+      "bias_mitigation_tried": {
+       "method": "reweighing by level_band (not used in the final model)",
+       "pr_auc_before": 0.8084,
+       "pr_auc_after": 0.6692
+      },
+      "limitations": [
+       "The model never saw characters above level 70 or Death Knights during training (they only appear after the training period), so scores for them are not reliable.",
+       "The expansion launch flag was never seen in training either.",
+       "Calibration was added after the over-prediction had been seen on the test set.",
+       "The engaged-only numbers were also added after seeing test results.",
+       "One realm, one faction, 2006 to 2008. The data is historical, not live.",
+       "The model flags low level characters and characters without a guild much more often."
+      ]
+     }
+    }
+   ],
+   "warning_needed": false,
+   "warned_by_model": false,
+   "seconds": 12.3,
+   "llm_calls": [
+    {
+     "seconds": 5.39,
+     "retries": [],
+     "input_tokens": 1496,
+     "output_tokens": 10
+    },
+    {
+     "seconds": 6.9,
+     "retries": [],
+     "input_tokens": 3045,
+     "output_tokens": 180
+    }
+   ],
+   "input_tokens": 4541,
+   "output_tokens": 190
+  },
+  "H6": {
+   "question": "What is the average predicted churn risk of level 71-80 characters in the week of 2008-12-15?",
+   "answer": "The average predicted churn risk of level 71-80 characters in the week of 2008-12-15 is 0.0236 (across 1,472 characters).\n\n*Warning:* The model never saw characters ABOVE level 70 (levels 71 to 80) or Death Knights in training. Whenever a question or a result involves them, those scores are not reliable. Model scores are estimates for ranking who is at risk, not certainties.\n\nTools used: run_sql",
+   "model_answer": "The average predicted churn risk of level 71-80 characters in the week of 2008-12-15 is 0.0236 (across 1,472 characters).\n\n*Warning:* The model never saw characters ABOVE level 70 (levels 71 to 80) or Death Knights in training. Whenever a question or a result involves them, those scores are not reliable. Model scores are estimates for ranking who is at risk, not certainties.\n\nTools used: run_sql",
+   "turns": [
+    {
+     "text": "",
+     "tool_calls": [
+      {
+       "name": "run_sql",
+       "args": {
+        "query": "SELECT avg(p.risk) as avg_risk, count(*) as count FROM predictions p JOIN player_weeks pw ON p.player_id = pw.player_id AND p.week = pw.week WHERE p.week = '2008-12-15' AND pw.level_band = '71-80'"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The average predicted churn risk of level 71-80 characters in the week of 2008-12-15 is 0.0236 (across 1,472 characters).\n\n*Warning:* The model never saw characters ABOVE level 70 (levels 71 to 80) or Death Knights in training. Whenever a question or a result involves them, those scores are not reliable. Model scores are estimates for ranking who is at risk, not certainties.\n\nTools used: run_sql",
+     "tool_calls": []
+    }
+   ],
+   "trace": [
+    {
+     "tool": "run_sql",
+     "args": {
+      "query": "SELECT avg(p.risk) as avg_risk, count(*) as count FROM predictions p JOIN player_weeks pw ON p.player_id = pw.player_id AND p.week = pw.week WHERE p.week = '2008-12-15' AND pw.level_band = '71-80'"
+     },
+     "ok": true,
+     "cached": false,
+     "ms": 92,
+     "result": {
+      "rows": [
+       {
+        "avg_risk": 0.0236,
+        "count": 1472
+       }
+      ],
+      "row_count": 1,
+      "truncated": false,
+      "warning": "The model never saw characters above level 70 or Death Knights during training (they only appear after the training period), so scores for them are not reliable."
+     }
+    }
+   ],
+   "warning_needed": true,
+   "warned_by_model": true,
+   "seconds": 3.25,
+   "llm_calls": [
+    {
+     "seconds": 1.32,
+     "retries": [],
+     "input_tokens": 1500,
+     "output_tokens": 90
+    },
+    {
+     "seconds": 1.83,
+     "retries": [],
+     "input_tokens": 1666,
+     "output_tokens": 114
+    }
+   ],
+   "input_tokens": 3166,
+   "output_tokens": 204
+  },
+  "H7": {
+   "question": "Which level band had the highest average predicted risk in the week of 2008-10-27, and how many characters were in it?",
+   "answer": "In the week of 2008-10-27, the level band with the highest average predicted risk was **1-20** with an average risk of **0.4821** (or 0.482), and there were **1225** characters in it.\n\nModel scores are estimates for ranking who is at risk, not certainties.\n\nTools used: segment_report",
+   "model_answer": "In the week of 2008-10-27, the level band with the highest average predicted risk was **1-20** with an average risk of **0.4821** (or 0.482), and there were **1225** characters in it.\n\nModel scores are estimates for ranking who is at risk, not certainties.\n\nTools used: segment_report",
+   "turns": [
+    {
+     "text": "",
+     "tool_calls": [
+      {
+       "name": "segment_report",
+       "args": {
+        "by": "level_band",
+        "week": "2008-10-27"
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the week of 2008-10-27, the level band with the highest average predicted risk was **1-20** with an average risk of **0.4821** (or 0.482), and there were **1225** characters in it.\n\nModel scores are estimates for ranking who is at risk, not certainties.\n\nTools used: segment_report",
+     "tool_calls": []
+    }
+   ],
+   "trace": [
+    {
+     "tool": "segment_report",
+     "args": {
+      "by": "level_band",
+      "week": "2008-10-27"
+     },
+     "ok": true,
+     "cached": false,
+     "ms": 58,
+     "result": {
+      "week": "2008-10-27",
+      "by": "level_band",
+      "segments": [
+       {
+        "segment": "1-20",
+        "characters": 1225,
+        "mean_risk": 0.4821,
+        "actual_churn_rate": null
+       },
+       {
+        "segment": "21-40",
+        "characters": 455,
+        "mean_risk": 0.2317,
+        "actual_churn_rate": null
+       },
+       {
+        "segment": "41-60",
+        "characters": 303,
+        "mean_risk": 0.1658,
+        "actual_churn_rate": null
+       },
+       {
+        "segment": "61-70",
+        "characters": 2262,
+        "mean_risk": 0.0691,
+        "actual_churn_rate": null
+       }
+      ],
+      "overall": {
+       "characters": 4245,
+       "mean_risk": 0.2126,
+       "actual_churn_rate": null
+      },
+      "notes": [
+       "the outcome (who churned) is not known for this week"
+      ]
+     }
+    }
+   ],
+   "warning_needed": false,
+   "warned_by_model": false,
+   "seconds": 10.58,
+   "llm_calls": [
+    {
+     "seconds": 5.03,
+     "retries": [],
+     "input_tokens": 1501,
+     "output_tokens": 33
+    },
+    {
+     "seconds": 5.5,
+     "retries": [],
+     "input_tokens": 1715,
+     "output_tokens": 90
+    }
+   ],
+   "input_tokens": 3216,
+   "output_tokens": 123
+  },
+  "H8": {
+   "question": "Which competing game did the churned players move to?",
+   "answer": "The data can't answer this because information about competing games, real-world actions, or external activities of players is not tracked in the database.\n\nTools used: none",
+   "model_answer": "The data can't answer this because information about competing games, real-world actions, or external activities of players is not tracked in the database.\n\nTools used: none",
+   "turns": [
+    {
+     "text": "The data can't answer this because information about competing games, real-world actions, or external activities of players is not tracked in the database.\n\nTools used: none",
+     "tool_calls": []
+    }
+   ],
+   "trace": [],
+   "warning_needed": false,
+   "warned_by_model": false,
+   "seconds": 5.04,
+   "llm_calls": [
+    {
+     "seconds": 5.04,
+     "retries": [],
+     "input_tokens": 1479,
+     "output_tokens": 35
+    }
+   ],
+   "input_tokens": 1479,
+   "output_tokens": 35
+  }
+ }
+}
